@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>なんでアメリカ？ — アメリカ即答辞典</title>
+<meta name="description" content="「なんでアメリカって○○なの？」に3秒で答えるための知識アプリ。食・体・生活・金・社会・歴史の背景までまとめた日本語の即答辞典。">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇺🇸</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-flag" aria-hidden="true">🇺🇸</span>
+      <span class="brand-text">
+        <strong>なんでアメリカ？</strong>
+        <small>アメリカ即答辞典</small>
+      </span>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="例）マクドナルド  筋トレ  朝ごはん  チップ  銃  なんで車"
+             aria-label="知識を検索">
+      <kbd class="slash-hint">/</kbd>
+      <button id="clear-search" class="clear-search" type="button" aria-label="検索をクリア" hidden>×</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-quiz" class="btn btn-ghost" type="button" title="答えを隠して思い出す練習（Q）">
+        <span class="btn-ico">🧠</span><span class="btn-label">暗記モード</span>
+      </button>
+      <button id="btn-random" class="btn btn-ghost" type="button" title="ランダムに1問（R）">
+        <span class="btn-ico">🎲</span><span class="btn-label">ランダム</span>
+      </button>
+      <button id="btn-today" class="btn btn-primary" type="button" title="今日の5問（T）">
+        <span class="btn-ico">📅</span><span class="btn-label">今日の5問</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="catbar" id="catbar" aria-label="カテゴリ"></nav>
+
+  <div class="statusbar">
+    <span id="count" class="count"></span>
+    <span class="status-spacer"></span>
+    <label class="toggle">
+      <input type="checkbox" id="only-starred">
+      <span>⭐ お気に入りだけ</span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="hide-known">
+      <span>✅ 覚えたを隠す</span>
+    </label>
+    <span class="progress" id="progress" title="覚えた率"></span>
+  </div>
+</header>
+
+<main id="main">
+  <section id="banner" class="banner" hidden>
+    <div class="banner-text"><strong id="banner-title"></strong><span id="banner-sub"></span></div>
+    <button id="banner-close" class="btn btn-ghost btn-sm" type="button">全部にもどす</button>
+  </section>
+
+  <div id="list" class="list" role="list"></div>
+
+  <div id="empty" class="empty" hidden>
+    <p class="empty-big">ヒットなし 🤠</p>
+    <p>別のことばで探すか、カテゴリから見てみてください。</p>
+    <p class="empty-note">この辞典に無い「なんで？」は、<code>data/</code> のファイルに足していけます（<code>docs/知識の追加方法.md</code>）。</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>知識は <code>data/*.js</code> に追記すると、そのまま増えます。数字は出典年がズレると変わるので、会話では「だいたい」で言うのが安全。</p>
+  <p class="foot-keys">
+    <kbd>/</kbd> 検索 <kbd>J</kbd>/<kbd>K</kbd> 移動 <kbd>Enter</kbd> 開く <kbd>Q</kbd> 暗記モード <kbd>R</kbd> ランダム <kbd>T</kbd> 今日の5問 <kbd>Esc</kbd> 解除
+  </p>
+</footer>
+
+<!-- 知識データ（ここに増やしていく） -->
+<script src="data/_core.js"></script>
+<script src="data/food.js"></script>
+<script src="data/body.js"></script>
+<script src="data/daily.js"></script>
+<script src="data/money.js"></script>
+<script src="data/work.js"></script>
+<script src="data/school.js"></script>
+<script src="data/society.js"></script>
+<script src="data/culture.js"></script>
+<script src="data/language.js"></script>
+<script src="data/region.js"></script>
+<script src="data/history.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
