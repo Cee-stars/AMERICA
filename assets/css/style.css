@@ -44,7 +44,7 @@ kbd{
 
 /* ---------- topbar ---------- */
 .topbar{
-  position:sticky;top:0;z-index:50;
+  position:sticky;top:var(--modebar-h);z-index:50;
   background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line-soft);
@@ -250,4 +250,45 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
   .card{break-inside:avoid;border:1px solid #ccc}
   body{background:#fff;color:#000}
   .a{display:block !important}
+}
+
+/* ---------- モード切り替えバー（2つのアプリを1つにまとめる所） ---------- */
+:root{ --modebar-h:42px }
+#modebar{
+  position:sticky;top:0;z-index:60;
+  display:flex;gap:.3rem;
+  height:var(--modebar-h);
+  align-items:center;
+  padding:0 .55rem;
+  background:#06080d;
+  border-bottom:1px solid #1b2740;
+}
+.mode-btn{
+  flex:1 1 0;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:.35rem;
+  height:30px;padding:0 .6rem;
+  background:transparent;border:1px solid transparent;border-radius:999px;
+  color:#8e9cb8;font-size:.8rem;font-weight:600;font-family:inherit;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mode-btn .m-ico{font-size:.95rem;flex:0 0 auto}
+.mode-btn[aria-pressed="true"]{background:#182440;border-color:#2b3c60;color:#eaf0fb}
+.mode-btn:active{transform:translateY(1px)}
+@media (max-width:420px){
+  .mode-btn{font-size:.74rem}
+}
+
+/* ---------- 更新バー（Service Worker の新版があるとき） ---------- */
+#update-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  display:flex;align-items:center;gap:.7rem;justify-content:center;
+  padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+  background:#101828;color:#f2f5fb;
+  font-size:.8rem;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  box-shadow:0 -6px 20px rgba(0,0,0,.25);
+}
+#update-bar button{
+  background:#f2f5fb;color:#101828;border:0;border-radius:999px;
+  padding:.35rem .9rem;font-size:.8rem;font-weight:700;font-family:inherit;cursor:pointer;
 }

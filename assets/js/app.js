@@ -412,6 +412,7 @@
 
   /* ---------------- キーボード ---------------- */
   document.addEventListener('keydown', function (ev) {
+    if (window.APP && window.APP.isBook()) return;   // 豆知識本モード中は辞典のキー操作をしない
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     if (ev.key === '/' && !typing) { ev.preventDefault(); $search.focus(); $search.select(); return; }
     if (ev.key === 'Escape') {

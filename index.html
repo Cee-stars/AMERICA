@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>なんでアメリカ？ — アメリカ即答辞典</title>
-<meta name="description" content="「なんでアメリカって○○なの？」に3秒で答えるための知識アプリ。食・体・生活・金・社会・歴史の背景までまとめた日本語の即答辞典。">
+<title>なんでアメリカ？ — アメリカ即答辞典 ＋ 英語豆知識本</title>
+<meta name="description" content="「なんでアメリカって○○なの？」に3秒で答えるための知識アプリ。アメリカ即答辞典110項目＋英語豆知識本45ページを、モード切り替えで使えます。">
 <meta name="theme-color" content="#0b0f17">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
@@ -14,12 +14,22 @@
 <meta name="application-name" content="なんでアメリカ？">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="なんでアメリカ？ — アメリカ即答辞典">
-<meta property="og:description" content="「なんでアメリカって○○なの？」に3秒で答えるための知識アプリ。110項目。">
+<meta property="og:title" content="なんでアメリカ？ — アメリカ即答辞典 ＋ 英語豆知識本">
+<meta property="og:description" content="アメリカ即答辞典110項目＋英語豆知識本45ページ。モードを切り替えて使う知識アプリ。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/book.css">
 </head>
 <body>
+
+<nav id="modebar" aria-label="モード切り替え">
+  <button class="mode-btn" type="button" data-mode="america" aria-pressed="true">
+    <span class="m-ico" aria-hidden="true">🇺🇸</span>アメリカ即答辞典
+  </button>
+  <button class="mode-btn" type="button" data-mode="book" aria-pressed="false">
+    <span class="m-ico" aria-hidden="true">📖</span>英語豆知識本
+  </button>
+</nav>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -85,12 +95,28 @@
   </div>
 </main>
 
+<!-- ===================== 英語豆知識本（MAMEBOOK）モード ===================== -->
+<div id="book">
+  <header id="book-bar">
+    <button class="iconbtn" id="book-back" type="button" aria-label="もくじへ" hidden>☰</button>
+    <span class="bar-title" id="book-bar-title">MAMEBOOK</span>
+    <button class="iconbtn" id="book-marks" type="button" aria-label="しおり">★</button>
+  </header>
+  <main id="book-main">
+    <section id="book-toc"        class="view"></section>
+    <section id="book-page"       class="view" hidden></section>
+    <section id="book-marks-view" class="view" hidden></section>
+  </main>
+</div>
+
 <footer class="foot">
   <p>知識は <code>data/*.js</code> に追記すると、そのまま増えます。数字は出典年がズレると変わるので、会話では「だいたい」で言うのが安全。</p>
   <p class="foot-keys">
     <kbd>/</kbd> 検索 <kbd>J</kbd>/<kbd>K</kbd> 移動 <kbd>Enter</kbd> 開く <kbd>Q</kbd> 暗記モード <kbd>R</kbd> ランダム <kbd>T</kbd> 今日の5問 <kbd>Esc</kbd> 解除
   </p>
 </footer>
+
+<div id="update-bar" hidden><span>新しい版があります</span><button id="btn-update" type="button">更新</button></div>
 
 <!-- 知識データ（ここに増やしていく） -->
 <script src="data/_core.js"></script>
@@ -106,5 +132,12 @@
 <script src="data/region.js"></script>
 <script src="data/history.js"></script>
 <script src="assets/js/app.js"></script>
+
+<!-- 豆知識本モード（データは data/mamebook.js の先頭にまとめてあります） -->
+<script src="data/mamebook.js"></script>
+<script src="assets/js/book.js"></script>
+
+<!-- モード切り替え + Service Worker（いちばん最後に読む） -->
+<script src="assets/js/mode.js"></script>
 </body>
 </html>

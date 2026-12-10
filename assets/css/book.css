@@ -1,0 +1,163 @@
+/* ===================================================================
+   英語豆知識本（MAMEBOOK モード）のスタイル
+   #book 以下にだけ効くようにしてあるので、辞典モードの見た目は変わりません。
+   =================================================================== */
+body.mode-book{
+  --paper:#f4efe4;
+  --paper-2:#ece4d4;
+  --b-card:#fbf7ef;
+  --ink:#2e2a24;
+  --ink-2:#6a6052;
+  --ink-3:#9a8f7c;
+  --rule:#ded3bd;
+  --accent:#1f6f6a;      /* 英語例文 */
+  --accent-2:#b4552d;    /* へぇ！ */
+  --b-gold:#c8962c;      /* しおり */
+  --b-shadow:0 2px 10px rgba(80,62,30,.10);
+  --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;
+
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.95;
+  padding-bottom:0;
+  overscroll-behavior-y:contain;
+}
+@media (prefers-color-scheme: dark){
+  body.mode-book{
+    --paper:#1b1915; --paper-2:#231f1a; --b-card:#232019;
+    --ink:#e9e1d1; --ink-2:#b1a692; --ink-3:#7d7465;
+    --rule:#3a342b;
+    --accent:#6fc0b6; --accent-2:#e2884f; --b-gold:#d8ab45;
+    --b-shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+
+#book{max-width:560px;margin:0 auto;display:flex;flex-direction:column;min-height:70vh}
+
+/* ---------- 本の見出しバー ---------- */
+#book-bar{
+  position:sticky;top:var(--modebar-h);z-index:40;
+  display:flex;align-items:center;gap:.5rem;
+  padding:.5rem .9rem;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  font-family:var(--sans);font-size:.78rem;color:var(--ink-2);
+}
+#book-bar .bar-title{flex:1 1 auto;text-align:center;letter-spacing:.06em;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#book .iconbtn{
+  background:none;border:1px solid var(--rule);border-radius:999px;
+  width:34px;height:34px;display:grid;place-items:center;font-size:1rem;padding:0;flex:0 0 auto;
+}
+#book .iconbtn:active{background:var(--paper-2)}
+#book-main{flex:1 1 auto;padding:0 .9rem calc(2rem + env(safe-area-inset-bottom))}
+#book .view{animation:b-fade .22s ease-out}
+@keyframes b-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- 目次 ---------- */
+#book .cover{padding:2.2rem .2rem 1.4rem;text-align:center;border-bottom:1px solid var(--rule)}
+#book .cover h1{font-size:1.9rem;margin:0;letter-spacing:.14em}
+#book .cover .sub{font-family:var(--sans);font-size:.74rem;color:var(--ink-3);letter-spacing:.2em;margin-top:.3rem}
+#book .cover .total{font-family:var(--sans);font-size:.72rem;color:var(--ink-3);margin-top:.9rem}
+
+#book .quick{display:flex;flex-direction:column;gap:.5rem;margin:1.1rem 0 1.4rem}
+#book .q-btn{
+  display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;
+  background:var(--b-card);border:1px solid var(--rule);border-radius:12px;
+  padding:.85rem 1rem;box-shadow:var(--b-shadow);font-size:.98rem;color:var(--ink);
+}
+#book .q-btn .q-ico{font-size:1.25rem;flex:0 0 auto}
+#book .q-btn .q-main{flex:1 1 auto;min-width:0}
+#book .q-btn .q-sub{display:block;font-family:var(--sans);font-size:.7rem;color:var(--ink-3);line-height:1.6}
+#book .q-btn[data-primary]{background:linear-gradient(180deg,var(--b-card),var(--paper-2));border-color:var(--ink-3)}
+#book .q-btn:disabled{opacity:.45}
+
+#book h2.sec{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;color:var(--ink-3);margin:1.6rem 0 .6rem;font-weight:700}
+#book .chapters{display:flex;flex-direction:column;gap:.55rem}
+#book .ch{
+  display:block;width:100%;text-align:left;background:var(--b-card);color:var(--ink);
+  border:1px solid var(--rule);border-radius:12px;padding:.9rem 1rem;box-shadow:var(--b-shadow);
+}
+#book .ch-top{display:flex;align-items:baseline;gap:.5rem}
+#book .ch-no{font-family:var(--sans);font-size:.68rem;color:var(--ink-3);letter-spacing:.1em;flex:0 0 auto}
+#book .ch-name{font-size:1.08rem;flex:1 1 auto}
+#book .ch-heh{font-family:var(--sans);font-size:.72rem;color:var(--accent-2);flex:0 0 auto}
+#book .bar-wrap{display:block;height:5px;background:var(--paper-2);border-radius:99px;margin-top:.55rem;overflow:hidden;border:1px solid var(--rule)}
+#book .bar-fill{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease}
+#book .ch-meta{font-family:var(--sans);font-size:.7rem;color:var(--ink-3);margin-top:.35rem;display:flex;gap:.8rem}
+
+/* ---------- 本文ページ ---------- */
+#book #pager{position:relative;touch-action:pan-y}
+#book .page{
+  background:var(--b-card);border:1px solid var(--rule);border-radius:14px;
+  box-shadow:var(--b-shadow);padding:1.5rem 1.3rem 1.2rem;margin-top:.9rem;
+  min-height:62vh;display:flex;flex-direction:column;
+}
+#book .page.slide-l{animation:b-sl .22s ease-out}
+#book .page.slide-r{animation:b-sr .22s ease-out}
+@keyframes b-sl{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes b-sr{from{transform:translateX(-26px);opacity:0}to{transform:none;opacity:1}}
+#book .p-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;
+  font-family:var(--sans);font-size:.68rem;color:var(--ink-3);letter-spacing:.08em;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;
+}
+#book .p-title{font-size:1.5rem;line-height:1.5;margin:1.5rem 0 0;letter-spacing:.01em}
+#book .p-body{margin:1rem 0 0;font-size:1.1rem;line-height:2.05}
+#book .p-ex{
+  margin:1.4rem 0 0;padding:.9rem 1rem;background:var(--paper-2);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  color:var(--accent);font-family:Georgia,"Times New Roman",serif;
+  font-size:1.1rem;line-height:1.8;
+}
+#book .p-src{
+  margin:auto 0 0;padding-top:1.3rem;
+  font-family:var(--sans);font-size:.68rem;color:var(--ink-3);line-height:1.7;
+}
+#book .p-src::before{content:"出典 ";letter-spacing:.1em}
+#book .p-acts{display:flex;gap:.45rem;margin-top:.9rem}
+#book .act{
+  flex:1 1 auto;background:var(--b-card);border:1px solid var(--rule);border-radius:999px;
+  padding:.6rem .3rem;font-family:var(--sans);font-size:.82rem;color:var(--ink-2);
+}
+#book .act[aria-pressed="true"]{background:var(--paper-2);color:var(--ink);border-color:var(--ink-3);font-weight:700}
+#book .act-heh[aria-pressed="true"]{color:var(--accent-2);border-color:var(--accent-2)}
+#book .act-star{flex:0 0 52px}
+#book .act-star[aria-pressed="true"]{color:var(--b-gold);border-color:var(--b-gold)}
+#book .p-nav{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;font-family:var(--sans);font-size:.78rem}
+#book .p-nav button{background:none;border:0;color:var(--ink-2);padding:.5rem .4rem}
+#book .p-nav button:disabled{opacity:.3}
+#book .hint{text-align:center;font-family:var(--sans);font-size:.66rem;color:var(--ink-3);margin-top:.9rem}
+
+/* ---------- しおり ---------- */
+#book .mark-list{display:flex;flex-direction:column;gap:.5rem;margin-top:.9rem}
+#book .mark-item{
+  display:block;width:100%;text-align:left;background:var(--b-card);color:var(--ink);
+  border:1px solid var(--rule);border-radius:12px;padding:.8rem 1rem;box-shadow:var(--b-shadow);
+}
+#book .mark-item .mi-ch{display:block;font-family:var(--sans);font-size:.66rem;color:var(--ink-3);letter-spacing:.08em}
+#book .mark-item .mi-t{display:block;font-size:1.02rem;margin-top:.15rem}
+#book .b-empty{text-align:center;color:var(--ink-3);font-family:var(--sans);font-size:.84rem;padding:3rem 1rem;line-height:2}
+
+/* ---------- 本モードのときに辞典側を隠す ---------- */
+body.mode-book .topbar,
+body.mode-book #main,
+body.mode-book .foot{display:none}
+body:not(.mode-book) #book{display:none}
+
+@media print{
+  #modebar,#book-bar{display:none}
+}
+
+/* ---------- 本モードのときはモードバーも紙の色に ---------- */
+body.mode-book #modebar{
+  background:var(--paper-2);
+  border-bottom:1px solid var(--rule);
+}
+body.mode-book .mode-btn{color:var(--ink-2);font-family:var(--sans)}
+body.mode-book .mode-btn[aria-pressed="true"]{
+  background:var(--b-card);border-color:var(--rule);color:var(--ink);box-shadow:var(--b-shadow);
+}
