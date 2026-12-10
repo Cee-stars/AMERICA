@@ -39,7 +39,7 @@ body.mode-book{
 
 /* ---------- 本の見出しバー ---------- */
 #book-bar{
-  position:sticky;top:var(--modebar-h);z-index:40;
+  position:sticky;top:calc(var(--modebar-h) + env(safe-area-inset-top, 0px));z-index:40;
   display:flex;align-items:center;gap:.5rem;
   padding:.5rem .9rem;
   background:var(--paper);

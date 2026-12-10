@@ -44,7 +44,7 @@ kbd{
 
 /* ---------- topbar ---------- */
 .topbar{
-  position:sticky;top:var(--modebar-h);z-index:50;
+  position:sticky;top:calc(var(--modebar-h) + env(safe-area-inset-top, 0px));z-index:50;
   background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line-soft);
@@ -257,9 +257,10 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 #modebar{
   position:sticky;top:0;z-index:60;
   display:flex;gap:.3rem;
-  height:var(--modebar-h);
+  /* iPhone のステータスバー（ノッチ）の下に潜らないよう、上にセーフエリア分の余白を取る */
+  height:calc(var(--modebar-h) + env(safe-area-inset-top, 0px));
+  padding:env(safe-area-inset-top, 0px) calc(.55rem + env(safe-area-inset-left, 0px)) 0 calc(.55rem + env(safe-area-inset-right, 0px));
   align-items:center;
-  padding:0 .55rem;
   background:#06080d;
   border-bottom:1px solid #1b2740;
 }
