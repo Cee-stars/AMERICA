@@ -1,7 +1,7 @@
 /* Service Worker — オフラインでも両モードが開けるようにする。
    ★ ファイルを足したり中身を変えたときは、必ず下の番号を上げてください（v1 -> v2 ...）。
       番号を上げないと、古い版がキャッシュから出てきます。 */
-const CACHE = 'america-app-v1';
+const CACHE = 'america-app-v2';
 
 const ASSETS = [
   './',

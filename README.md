@@ -200,7 +200,7 @@ data/mamebook.js        豆知識本モードのページ（配列はファイ�
 `sw.js` の先頭にキャッシュ名のバージョンがあります。
 
 ```js
-const CACHE = 'america-app-v1';
+const CACHE = 'america-app-v2';
 ```
 
 **ファイルを足したり中身を変えたら、必ずこの番号を上げてください**（`v1` → `v2`）。
